@@ -6,13 +6,14 @@ import './App.css'
 
 function App() {
   const [weather, setWeather] = useState(sampleWeather)
+  const [city] = useState('Toronto')
 
   useEffect(() => {
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=Toronto&units=metric&appid=${import.meta.env.VITE_OWM_API_KEY}`
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${import.meta.env.VITE_OWM_API_KEY}`
     axios.get(url)
       .then((res) => setWeather(res.data))
       .catch((err) => console.error(err))
-  }, [])
+  }, [city])
 
   return (
     <div>
