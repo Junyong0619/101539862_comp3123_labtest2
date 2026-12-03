@@ -14,8 +14,9 @@ https://101539862-comp3123-labtest2.vercel.app
 - Displays the current weather in Toronto upon page load.
 - Allows searching by city name (search triggers automatically once you stop typing).
 - Weather icons, provided by OpenWeatherMap, update based on current weather conditions.
-- Displays temperature, weather description, "feels like" temperature, minimum/maximum temperatures, humidity, atmospheric pressure, wind speed, visibility, cloud cover, and sunrise/sunset times.
-- Sunrise and sunset times are shown based on the local time of the searched city.
+- The background theme changes with the weather condition (clear, clouds, rain, snow, thunderstorm, mist).
+- Displays the date, temperature, weather description, "feels like" temperature, minimum/maximum temperatures, humidity, pressure (also sea level and ground level), wind speed and direction, visibility, cloud cover, coordinates, and sunrise/sunset times.
+- The date, sunrise and sunset times are shown based on the local time of the searched city.
 - Displays a "City not found" message if a search is performed for a city that does not exist.
 
 ## Tech used
@@ -82,17 +83,21 @@ Icons come from `https://openweathermap.org/img/wn/{icon}@2x.png`.
 
 ![localhost page](screenshots/05-localhost.png)
 
-### Default city (Toronto)
+### Default city (Toronto) - clouds theme
 
 ![Default city (Toronto)](screenshots/01-home-toronto.png)
 
-### Searching for Seoul
+### Searching for Sydney - clear theme
 
-![Searching for Seoul (Korea)](screenshots/02-search-seoul.png)
+![Searching for Sydney (clear sky)](screenshots/02-search-sydney.png)
 
-### Searching for Vancouver (rain icon)
+### Searching for Seattle - rain theme
 
-![Searching for Vancouver (different icon)](screenshots/03-search-vancouver.png)
+![Searching for Seattle (rain)](screenshots/03-search-seattle.png)
+
+### Searching for Moscow - snow theme
+
+![Searching for Moscow (snow)](screenshots/07-search-moscow.png)
 
 ### City not found
 
