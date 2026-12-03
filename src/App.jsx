@@ -19,6 +19,10 @@ function App() {
       .catch((err) => {console.error(err); setError('City not found')})
   }, [city])
 
+  useEffect(() => {
+    document.body.className =weather.weather[0].main.toLowerCase()
+  }, [weather])
+
   return (
     <div className="app">
       <h1 className="title">Weather App</h1>

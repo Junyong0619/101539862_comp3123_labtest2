@@ -5,3 +5,15 @@ body {
   background: linear-gradient(160deg,#1e3c72, #2a5298, #6dd5fa);
   color: #1f2937;
 }
+
+body.clear { background: linear-gradient(160deg, #1e88e5, #64b5f6, #ffe082); }
+
+body.clouds { background: linear-gradient(160deg, #546e7a, #90a4ae, #cfd8dc); }
+
+body.rain, body.drizzle{ background: linear-gradient(160deg, #263238, #37474f, #607d8b); }
+
+body.thunderstorm { background: linear-gradient(160deg,#1a1a2e, #3a3a5c, #5c5470); }
+
+body.snow { background: linear-gradient(160deg, #78909c, #b0bec5, #eceff1); }
+
+body.mist, body.fog, body.haze { background: linear-gradient(160deg, #757f9a, #a9b4c2, #d7dde8); }

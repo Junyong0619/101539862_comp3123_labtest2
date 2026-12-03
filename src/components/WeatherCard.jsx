@@ -2,6 +2,10 @@ function WeatherCard({ weather }){
     return (
     <div className="card">
         <h2>{weather.name}, {weather.sys.country}</h2>
+        <p className="date">{new Date((weather.dt + weather.timezone) * 1000)
+        .toLocaleDateString('en-US', 
+        {timeZone: 'UTC', weekday: 'long', month: 'short', day: 'numeric'
+        })} </p>
         <img src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`} alt={weather.weather[0].description} />
         <p className="temp">{Math.round(weather.main.temp)} °C</p>
         <p className="description">{weather.weather[0].description}</p>
@@ -28,7 +32,7 @@ function WeatherCard({ weather }){
 
             <div className="detail">
                 <span>Wind: </span>
-                <strong>{weather.wind.speed} m/s</strong>
+                <strong>{weather.wind.speed} m/s , {weather.wind.deg}°</strong>
             </div>
 
             <div className="detail">
@@ -45,6 +49,16 @@ function WeatherCard({ weather }){
                 <span>Sunrise / Sunset: </span>
                 <strong>{new Date((weather.sys.sunrise + weather.timezone) * 1000).toLocaleTimeString('en-US', {timeZone: 'UTC'})}</strong>
                 <strong>{new Date((weather.sys.sunset + weather.timezone) * 1000).toLocaleTimeString('en-US', {timeZone: 'UTC'})}</strong>
+            </div>
+
+            <div className="detail">
+                <span>Coordinates: </span>
+                <strong>{weather.coord.lat}, {weather.coord.lon}</strong>
+            </div>
+
+            <div className="detail">
+                <span>Sea / Ground level </span>
+                <strong>{weather.main.sea_level} / {weather.main.grnd_level} hPa</strong>
             </div>
 
         </div>
