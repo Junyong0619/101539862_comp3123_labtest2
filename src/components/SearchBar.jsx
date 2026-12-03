@@ -22,7 +22,7 @@ function SearchBar({ onSearch }){
         input$.current.next(e.target.value)
     }
 
-    return <input value={text} onChange={handleChange} placeholder='Type a city' />
+    return <input className="search" value={text} onChange={handleChange} placeholder='Type a city' />
 }
 
 export default SearchBar

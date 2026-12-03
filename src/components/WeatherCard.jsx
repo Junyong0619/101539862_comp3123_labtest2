@@ -1,13 +1,13 @@
 function WeatherCard({ weather }){
     return (
     <div className="card">
-        <h1>{weather.name}, {weather.sys.country}</h1>
+        <h2>{weather.name}, {weather.sys.country}</h2>
         <img src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`} alt={weather.weather[0].description} />
         <p className="temp">{Math.round(weather.main.temp)} °C</p>
         <p className="description">{weather.weather[0].description}</p>
         <div className="details">
             <div className="detail">
-            <span>Feels like: </span>
+            <span>Feels like </span>
             <strong>{Math.round(weather.main.feels_like)} °C</strong>
             </div>
 
@@ -42,12 +42,8 @@ function WeatherCard({ weather }){
             </div>
 
             <div className="detail">
-                <span>Sunrise: </span>
+                <span>Sunrise / Sunset: </span>
                 <strong>{new Date((weather.sys.sunrise + weather.timezone) * 1000).toLocaleTimeString('en-US', {timeZone: 'UTC'})}</strong>
-            </div>
-
-            <div className="detail">
-                <span>Sunset: </span>
                 <strong>{new Date((weather.sys.sunset + weather.timezone) * 1000).toLocaleTimeString('en-US', {timeZone: 'UTC'})}</strong>
             </div>
 

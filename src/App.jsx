@@ -20,7 +20,8 @@ function App() {
   }, [city])
 
   return (
-    <div>
+    <div className="app">
+      <h1 className="title">Weather App</h1>
       <SearchBar onSearch={setCity} />
       {error && <p className="error">{error}</p>}
       <WeatherCard weather={weather} />
