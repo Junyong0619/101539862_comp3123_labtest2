@@ -1,16 +1,107 @@
-# React + Vite
+# Weather App - COMP3123 Lab Test 2
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Student ID: 101539862
+Name: Junyong Choi
 
-Currently, two official plugins are available:
+This is a simple React app that displays the current weather for a given city. It shows the weather for Toronto by default, and you can check the weather for other cities by entering them into the search bar.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live demo
 
-## React Compiler
+https://101539862-comp3123-labtest2.vercel.app
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Displays the current weather in Toronto upon page load.
+- Allows searching by city name (search triggers automatically once you stop typing).
+- Weather icons, provided by OpenWeatherMap, update based on current weather conditions.
+- Displays temperature, weather description, "feels like" temperature, minimum/maximum temperatures, humidity, atmospheric pressure, wind speed, visibility, cloud cover, and sunrise/sunset times.
+- Sunrise and sunset times are shown based on the local time of the searched city.
+- Displays a "City not found" message if a search is performed for a city that does not exist.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech used
+
+| Tool | Where it is used |
+|---|---|
+| React (Vite) | Function components with `useState`, `useEffect`, `useRef` and props |
+| axios | Calls the weather API in `App.jsx` |
+| RxJS | `Subject` with `debounceTime`, `filter` and `distinctUntilChanged` in `SearchBar.jsx` |
+| CSS | Gradient background, card layout, grid for the details, Poppins font from Google Fonts |
+
+## Components
+
+- `App.jsx` - Manages state (`weather`, `city`, `error`) and triggers an API call whenever the `city` value changes.
+- `components/SearchBar.jsx` - Functions as an input field. It passes user-entered text to an RxJS `Subject`; if no further input occurs for 600ms after the last keystroke, it invokes `onSearch` (a prop passed down from `App`).
+- `components/WeatherCard.jsx` - Receives a `weather` object as a prop and displays it on the screen.
+
+## API
+
+I used the OpenWeatherMap Current Weather Data API.
+
+```
+GET https://api.openweathermap.org/data/2.5/weather?q={city}&units=metric&appid={API key}
+```
+
+Icons come from `https://openweathermap.org/img/wn/{icon}@2x.png`.
+
+## Setup
+
+1. Clone the repository
+
+   ```
+   git clone https://github.com/Junyong0619/101539862_comp3123_labtest2.git
+   cd 101539862_comp3123_labtest2
+   ```
+
+2. Install the packages
+
+   ```
+   npm install
+   ```
+
+3. Copy `.env.example` to `.env` and put your OpenWeatherMap API key in it
+
+   ```
+   VITE_OWM_API_KEY=your_openweathermap_api_key
+   ```
+
+4. Start the app
+
+   ```
+   npm run dev
+   ```
+
+5. Open local server >> http://localhost:5173
+
+## Screenshots
+
+### Deployed on Vercel
+
+![Deployed app on Vercel](screenshots/06-deployed-vercel.png)
+
+### Running on localhost
+
+![localhost page](screenshots/05-localhost.png)
+
+### Default city (Toronto)
+
+![Default city (Toronto)](screenshots/01-home-toronto.png)
+
+### Searching for Seoul
+
+![Searching for Seoul (Korea)](screenshots/02-search-seoul.png)
+
+### Searching for Vancouver (rain icon)
+
+![Searching for Vancouver (different icon)](screenshots/03-search-vancouver.png)
+
+### City not found
+
+![City not found (error)](screenshots/04-city-not-found.png)
+
+## Notes and assumptions
+
+- The API key is not included in the repository. Instead, it is retrieved via the `VITE_OWM_API_KEY` environment variable (defined in a `.env` file for local development, or configured as a separate environment variable in the Vercel environment).
+- Temperatures are displayed in Celsius (`units=metric`).
+- `sample/weather_api_output.json` contains sample response data provided for this exercise. The application uses this data as its initial state until an actual response is received.
+- If a city cannot be found, the results from the last successful search remain displayed below the error message.
+- A minimum of two characters must be entered to perform a search.
